@@ -107,7 +107,7 @@ export default function Track({ job, downloadUrl, searched, lastQuery }: TrackPr
 
     return (
         <>
-            <Head title={`Track Survey Job — ${site.shortName}`}>
+            <Head title={`Track Survey Job | ${site.shortName}`}>
                 <meta name="description" content={`Track the live status of your mining or land survey job with ${site.name}.`} />
             </Head>
 

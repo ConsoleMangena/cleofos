@@ -175,6 +175,7 @@
 
 @layer base {
     html {
+        font-size: 14.5px;
         scroll-behavior: smooth;
         scroll-padding-top: 5rem;
     }

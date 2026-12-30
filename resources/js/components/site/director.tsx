@@ -76,7 +76,7 @@ export default function Director() {
                                 <p className="font-display text-ink-900 mt-3 text-xl leading-relaxed italic sm:text-2xl">
                                     &ldquo;{director.quote}&rdquo;
                                 </p>
-                                <footer className="text-brand-700 mt-4 text-xs font-bold tracking-[0.16em] uppercase">— {director.name}</footer>
+                                <footer className="text-brand-700 mt-4 text-xs font-bold tracking-[0.16em] uppercase">{director.name}</footer>
                             </blockquote>
                         </div>
                     </div>

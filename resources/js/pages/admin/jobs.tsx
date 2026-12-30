@@ -172,7 +172,7 @@ export default function AdminJobs({ jobs, filters, nextReference }: JobsPageProp
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Survey Jobs — Cleofos Operations" />
+            <Head title="Survey Jobs | Cleofos Operations" />
             <div className="flex flex-1 flex-col gap-5 p-4 sm:p-6">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
@@ -227,7 +227,7 @@ export default function AdminJobs({ jobs, filters, nextReference }: JobsPageProp
                                     required
                                     value={createForm.data.title}
                                     onChange={(e) => createForm.setData('title', e.target.value)}
-                                    placeholder="e.g. Gold Claim Survey — Block A"
+                                    placeholder="e.g. Gold Claim Survey, Block A"
                                     className={inputClass}
                                 />
                             </div>

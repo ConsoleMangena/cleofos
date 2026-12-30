@@ -20,8 +20,8 @@ export default function Home() {
 
     return (
         <>
-            <Head title={`Mining & Land Surveys — ${site.location}`}>
-                <meta name="description" content={`${site.name} — ${site.intro} ${site.tagline}.`} />
+            <Head title={`Mining & Land Surveys | ${site.location}`}>
+                <meta name="description" content={`${site.name}. ${site.intro} ${site.tagline}.`} />
             </Head>
             <div className="min-h-screen overflow-x-clip bg-white font-sans antialiased">
                 <SiteHeader />

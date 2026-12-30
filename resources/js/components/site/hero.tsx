@@ -55,12 +55,12 @@ export default function Hero() {
                     <div className="text-gold-400 flex items-center gap-3 text-xs font-bold tracking-[.2em] uppercase">
                         <Crosshair className="size-4" /> {site.industry}
                     </div>
-                    <h1 className="font-display mt-5 text-[clamp(2.5rem,8vw,4rem)] leading-[1.08] font-bold tracking-tight md:text-[clamp(2.75rem,5.55vw,5rem)]">
+                    <h1 className="font-display mt-5 text-[clamp(2.1rem,6.5vw,3.35rem)] leading-[1.08] font-bold tracking-tight md:text-[clamp(2.4rem,4.6vw,4.15rem)]">
                         Precision You
                         <br />
                         Can <span className="text-gold-400">Build On</span>
                     </h1>
-                    <p className="mt-6 max-w-lg leading-relaxed text-white/90 md:max-w-[min(47vw,32rem)] lg:text-lg">{site.intro}</p>
+                    <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/90 sm:text-base md:max-w-[min(47vw,32rem)]">{site.intro}</p>
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                         <a
                             href="#contact"

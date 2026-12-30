@@ -49,7 +49,7 @@ export default function Projects() {
         <section id="projects" className="bg-ink-900 py-14 text-white lg:py-20">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="mb-8 flex flex-wrap items-center justify-between gap-5">
-                    <h2 className="font-display text-4xl font-bold">{completedProjects.length ? 'Featured projects' : 'Survey project examples'}</h2>
+                    <h2 className="font-display text-2xl font-bold sm:text-3xl">{completedProjects.length ? 'Featured projects' : 'Survey project examples'}</h2>
                     <a
                         download
                         href={asset('/docs/Cleofos_Portfolio.pdf')}

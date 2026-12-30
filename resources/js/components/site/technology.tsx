@@ -38,7 +38,7 @@ export default function Technology() {
         <section className="bg-brand-50 text-ink-900 py-14">
             <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
                 <div>
-                    <h2 className="font-display text-4xl font-bold">Equipment & technology</h2>
+                    <h2 className="font-display text-2xl font-bold sm:text-3xl">Equipment & technology</h2>
                     <div className="mt-6 space-y-5">
                         {equipment.map(({ title, text, image, alt }) => (
                             <div

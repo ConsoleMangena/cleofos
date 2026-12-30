@@ -269,7 +269,7 @@ export default function Contact({ selectedService }: ContactProps) {
                             <div className="border-brand-100 flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
                                 <span className="text-ink-900 inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase">
                                     <MapPin className="text-brand-600 h-3.5 w-3.5" />
-                                    Find Us — Kadoma
+                                    Find Us in Kadoma
                                 </span>
                                 <a
                                     href="https://www.openstreetmap.org/?mlat=-18.3358&mlon=29.9153#map=15/-18.3358/29.9153"

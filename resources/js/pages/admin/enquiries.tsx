@@ -71,7 +71,7 @@ export default function AdminEnquiries({ enquiries, filters, counts }: Enquiries
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Enquiries Inbox — Cleofos Operations" />
+            <Head title="Enquiries Inbox | Cleofos Operations" />
             <div className="flex flex-1 flex-col gap-5 p-4 sm:p-6">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div>

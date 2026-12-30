@@ -5,22 +5,22 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <title inertia>{{ config('app.name', 'Cleofos (PVT) Ltd') }}</title>
-        <meta name="description" content="Cleofos (PVT) Ltd — Mining & Land Surveys in Kadoma, Zimbabwe. Precise, reliable and professionally certified surveying solutions for mining, land administration and infrastructure development." />
+        <meta name="description" content="Cleofos (PVT) Ltd: Mining & Land Surveys in Kadoma, Zimbabwe. Precise, reliable and professionally certified surveying solutions for mining, land administration and infrastructure development." />
         <link rel="canonical" href="{{ url()->current() }}" />
 
         {{-- Open Graph / WhatsApp / Social Link Preview --}}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Cleofos (PVT) Ltd" />
-        <meta property="og:title" content="Cleofos (PVT) Ltd — Mining & Land Surveys" />
+        <meta property="og:title" content="Cleofos (PVT) Ltd | Mining & Land Surveys" />
         <meta property="og:description" content="Precision You Can Build On. AMSZ registered mine & land surveying services based in Kadoma, Zimbabwe (Reg. No. ZW 3252)." />
         <meta property="og:url" content="{{ url()->current() }}" />
         <meta property="og:image" content="{{ asset('images/og-card.jpg') }}" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Cleofos (PVT) Ltd — Mining & Land Surveys. Precision You Can Build On. AMSZ Reg. No. ZW 3252, Kadoma, Zimbabwe." />
+        <meta property="og:image:alt" content="Cleofos (PVT) Ltd, Mining & Land Surveys. Precision You Can Build On. AMSZ Reg. No. ZW 3252, Kadoma, Zimbabwe." />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Cleofos (PVT) Ltd — Mining & Land Surveys" />
+        <meta name="twitter:title" content="Cleofos (PVT) Ltd | Mining & Land Surveys" />
         <meta name="twitter:description" content="Precision You Can Build On. Certified mining & land surveying services across Zimbabwe." />
         <meta name="twitter:image" content="{{ asset('images/og-card.jpg') }}" />
         <meta name="theme-color" content="#191430" />
@@ -48,7 +48,7 @@
                 'founder' => [
                     '@type' => 'Person',
                     'name' => 'Foster Tadiwanashe Mukwirimba',
-                    'jobTitle' => 'Founder & Director — Registered Mine Surveyor (AMSZ Reg. No. ZW 3252)',
+                    'jobTitle' => 'Founder & Director, Registered Mine Surveyor (AMSZ Reg. No. ZW 3252)',
                 ],
                 'contactPoint' => [
                     '@type' => 'ContactPoint',

@@ -123,8 +123,8 @@ export const site = {
         email: 'foster@cleofos.co.zw',
         bio: 'Foster holds a BSc Honours Degree in Geomatics, specialising in Surveying (Upper Second Class Division) from Midlands State University. He is a registered mine surveyor with the Association of Mine Surveyors of Zimbabwe (AMSZ), and brings hands-on experience in mining claim surveys and Declaration by a Registered Mine Surveyor documentation for mining claims in Zimbabwe.',
         credentials: [
-            'BSc Honours, Geomatics (Surveying) — Midlands State University, Gweru',
-            'Registered Mine Surveyor — Association of Mine Surveyors of Zimbabwe',
+            'BSc Honours, Geomatics (Surveying), Midlands State University, Gweru',
+            'Registered Mine Surveyor, Association of Mine Surveyors of Zimbabwe',
             'AMSZ Registration No. ZW 3252',
         ],
         quote: 'The name Cleofos reflects the personal commitment behind every project we take on.',
