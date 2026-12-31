@@ -45,7 +45,7 @@ export default function WhatsAppButton() {
                         href={quoteHref}
                         className="bg-gold-400 text-ink-900 hover:bg-gold-500 flex min-h-11 items-center justify-center gap-1.5 rounded-lg font-bold sm:text-sm"
                     >
-                        Get Quote <ArrowRight aria-hidden="true" className="size-4" />
+                        Request a quote <ArrowRight aria-hidden="true" className="size-4" />
                     </a>
                 </div>
             </nav>

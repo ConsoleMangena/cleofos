@@ -10,31 +10,57 @@ const photos = [
     { file: 'mine-operations', label: 'Open-pit mining operations and heavy haul equipment' },
 ];
 
+const slideIds = photos.map((_, index) => `hero-slide-${index}`);
+
 export default function Hero() {
     const asset = useAssetUrl();
     const [slide, setSlide] = useState(0);
+    // Autoplay is opt-in: it starts off and only runs from the explicit Play control.
     const [playing, setPlaying] = useState(false);
+    // Initialize consistently for SSR, then sync the media query after hydration.
+    const [reducedMotion, setReducedMotion] = useState(false);
 
     useEffect(() => {
         const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const sync = () => setPlaying(!motion.matches);
+        const sync = () => {
+            setReducedMotion(motion.matches);
+            if (motion.matches) setPlaying(false);
+        };
         sync();
         motion.addEventListener('change', sync);
         return () => motion.removeEventListener('change', sync);
     }, []);
 
     useEffect(() => {
-        if (!playing) return;
+        if (!playing || reducedMotion) return;
         const timer = window.setInterval(() => setSlide((index) => (index + 1) % photos.length), 8500);
         return () => window.clearInterval(timer);
-    }, [playing]);
+    }, [playing, reducedMotion]);
+
+    // The rotation control is exempt so Play can start while it is focused/hovered.
+    // Focus or hover anywhere else in the hero stops autoplay and leaves the control
+    // in a truthful Play state; the visitor can explicitly restart it.
+    const isRotationControl = (target: EventTarget | null) => target instanceof Element && Boolean(target.closest('[data-carousel-rotation]'));
 
     return (
-        <section id="home" className="bg-ink-900 text-white">
+        <section
+            id="home"
+            className="bg-ink-900 text-white"
+            onMouseOver={(event) => {
+                if (!isRotationControl(event.target)) setPlaying(false);
+            }}
+            onFocus={(event) => {
+                if (!isRotationControl(event.target)) setPlaying(false);
+            }}
+        >
             <div className="relative isolate overflow-hidden">
                 {photos.map(({ file, label }, index) => (
                     <picture
                         key={file}
+                        id={slideIds[index]}
+                        role="group"
+                        aria-roledescription="slide"
+                        aria-label={`${index + 1} of ${photos.length}`}
                         aria-hidden={index !== slide}
                         className={`absolute inset-x-0 top-0 -z-20 h-[65%] motion-safe:transition-opacity motion-safe:duration-1000 md:left-[13%] md:h-full ${
                             slide === index ? 'opacity-100' : 'opacity-0'
@@ -66,7 +92,7 @@ export default function Hero() {
                             href="#contact"
                             className="group bg-gold-400 text-ink-900 inline-flex items-center justify-center gap-3 rounded-full px-6 py-3.5 text-sm font-bold transition-colors hover:bg-white"
                         >
-                            Request a Quote <ArrowRight className="size-4 group-hover:translate-x-1 motion-safe:transition-transform" />
+                            Request a quote <ArrowRight className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
                         </a>
                         <a
                             href="#services"
@@ -93,21 +119,35 @@ export default function Hero() {
                                 key={label}
                                 type="button"
                                 aria-label={`Show ${label.toLowerCase()}`}
+                                aria-controls={slideIds[index]}
                                 aria-pressed={slide === index}
                                 onClick={() => {
                                     setPlaying(false);
                                     setSlide(index);
                                 }}
-                                className="group grid size-10 cursor-pointer place-items-center"
+                                className="group grid size-11 cursor-pointer place-items-center"
                             >
                                 <span className={`h-0.5 w-8 ${slide === index ? 'bg-gold-400' : 'bg-white/50 group-hover:bg-white'}`} />
                             </button>
                         ))}
                         <button
                             type="button"
-                            className="hover:text-gold-400 grid size-10 cursor-pointer place-items-center"
-                            aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
-                            onClick={() => setPlaying(!playing)}
+                            aria-label={
+                                reducedMotion
+                                    ? 'Slideshow autoplay is unavailable because your device prefers reduced motion'
+                                    : playing
+                                      ? 'Pause slideshow'
+                                      : 'Play slideshow'
+                            }
+                            aria-controls={slideIds.join(' ')}
+                            aria-disabled={reducedMotion}
+                            data-carousel-rotation
+                            onClick={() => {
+                                if (!reducedMotion) setPlaying((current) => !current);
+                            }}
+                            className={`grid size-11 place-items-center ${
+                                reducedMotion ? 'cursor-not-allowed opacity-40' : 'hover:text-gold-400 cursor-pointer'
+                            }`}
                         >
                             {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
                         </button>

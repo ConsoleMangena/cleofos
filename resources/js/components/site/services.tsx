@@ -14,10 +14,12 @@ const details = [
 ];
 export default function Services({ onSelectService }: { onSelectService: (name: string) => void }) {
     return (
-        <section id="services" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <section id="services" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
             <Reveal>
-                <h2 className="font-display text-ink-900 mb-8 text-4xl font-bold sm:text-5xl">Surveying services</h2>
-                <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <h2 className="font-display text-ink-900 mb-8 text-2xl leading-tight font-bold tracking-tight sm:text-3xl lg:text-[2.2rem]">
+                    Surveying services
+                </h2>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {site.services.map(({ title, description }, i) => {
                         const Icon = icons[i];
                         return (
@@ -29,17 +31,18 @@ export default function Services({ onSelectService }: { onSelectService: (name: 
                                 <Icon className="text-brand-700" size={28} />
                                 <h3 className="font-display text-ink-900 mt-4 text-xl font-bold">{title}</h3>
                                 <p className="text-ink-900/75 mt-2 mb-5 text-sm leading-relaxed">{description}</p>
-                                <div className="text-brand-700 relative mt-auto text-sm font-semibold">
+                                <div className="text-brand-700 mt-auto text-sm font-semibold">
                                     <details>
-                                        <summary className="w-fit cursor-pointer py-2">View details</summary>
+                                        <summary className="min-h-11 w-fit cursor-pointer py-3">View details</summary>
                                         <p className="text-ink-900/80 pt-2 leading-relaxed font-normal">{details[i]}</p>
                                     </details>
                                     <a
                                         href="#contact"
                                         onClick={() => onSelectService(title)}
-                                        className="absolute top-0 right-0 flex items-center gap-1 py-2 hover:underline"
+                                        aria-label={`Request a quote for ${title}`}
+                                        className="mt-1 inline-flex min-h-11 items-center gap-1 py-2 hover:underline"
                                     >
-                                        Get quote <ArrowUpRight size={16} />
+                                        Request a quote <ArrowUpRight size={16} />
                                     </a>
                                 </div>
                             </article>

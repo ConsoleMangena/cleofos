@@ -35,30 +35,27 @@ export default function Technology() {
     const asset = useAssetUrl();
     const [active, setActive] = useState(0);
     return (
-        <section className="bg-brand-50 text-ink-900 py-14">
+        <section className="bg-brand-50 text-ink-900 py-12 sm:py-16 lg:py-20">
             <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
                 <div>
-                    <h2 className="font-display text-2xl font-bold sm:text-3xl">Equipment & technology</h2>
+                    <h2 className="font-display text-2xl leading-tight font-bold tracking-tight sm:text-3xl lg:text-[2.2rem]">
+                        Equipment & technology
+                    </h2>
                     <div className="mt-6 space-y-5">
                         {equipment.map(({ title, text, image, alt }) => (
                             <div
                                 key={title}
-                                className="flex items-start gap-4 rounded-2xl border border-brand-100 bg-white/80 p-3 shadow-xs transition-colors hover:border-brand-200 hover:bg-white"
+                                className="border-brand-100 hover:border-brand-200 flex items-start gap-4 rounded-2xl border bg-white/80 p-3 shadow-xs transition-colors hover:bg-white"
                             >
-                                <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-brand-100 sm:h-22 sm:w-28">
+                                <div className="bg-brand-100 h-20 w-24 shrink-0 overflow-hidden rounded-xl sm:h-22 sm:w-28">
                                     <picture>
                                         <source type="image/webp" srcSet={asset(`/images/${image}-800.webp`)} />
-                                        <img
-                                            src={asset(`/images/${image}-800.jpg`)}
-                                            loading="lazy"
-                                            alt={alt}
-                                            className="size-full object-cover"
-                                        />
+                                        <img src={asset(`/images/${image}-800.jpg`)} loading="lazy" alt={alt} className="size-full object-cover" />
                                     </picture>
                                 </div>
                                 <div className="min-w-0 py-0.5">
                                     <h3 className="text-brand-800 font-bold">{title}</h3>
-                                    <p className="mt-1 text-sm leading-relaxed text-ink-900/75">{text}</p>
+                                    <p className="text-ink-900/75 mt-1 text-sm leading-relaxed">{text}</p>
                                 </div>
                             </div>
                         ))}
@@ -83,7 +80,7 @@ export default function Technology() {
                                 key={name}
                                 aria-hidden="true"
                                 style={{ left: `${x / 3.3}%`, top: `${y / 3.1}%` }}
-                                className={`absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink-900 transition-colors ${
+                                className={`border-ink-900 absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-colors ${
                                     active === i ? 'bg-gold-400' : 'bg-white'
                                 }`}
                             />
@@ -95,18 +92,19 @@ export default function Technology() {
                                 key={name}
                                 type="button"
                                 aria-pressed={active === i}
+                                aria-controls="coverage-location"
                                 onClick={() => setActive(i)}
                                 className={`min-h-11 rounded-full border px-3 py-2 text-xs font-bold transition-colors ${
                                     active === i
                                         ? 'border-ink-900 bg-ink-900 text-gold-400'
-                                        : 'border-brand-200 bg-white text-ink-900 hover:border-brand-600 hover:text-brand-700'
+                                        : 'border-brand-200 text-ink-900 hover:border-brand-600 hover:text-brand-700 bg-white'
                                 }`}
                             >
                                 {name}
                             </button>
                         ))}
                     </div>
-                    <p aria-live="polite" className="mt-4 text-sm">
+                    <p id="coverage-location" aria-live="polite" className="mt-4 text-sm">
                         {active === 0
                             ? `Office: ${site.contact.address}`
                             : `${locations[active][0]} · Enquire about travel and fieldwork dates from Kadoma.`}

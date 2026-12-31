@@ -8,12 +8,19 @@ import type { SharedData } from '../../types';
 import SectionHeading from './section-heading';
 import { WhatsAppIcon, buildWhatsAppUrl } from './whatsapp-button';
 
+interface ContactDetailLine {
+    value: string;
+    href: string;
+    copyValue: string;
+}
+
 interface ContactDetail {
     icon: LucideIcon;
     label: string;
-    value: string;
+    value?: string;
     href?: string;
     copyValue?: string;
+    lines?: ContactDetailLine[];
 }
 
 interface ContactProps {
@@ -36,6 +43,15 @@ type ContactField = keyof ContactFormData;
 
 const allowedFiles = ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'dxf', 'kml', 'kmz', 'zip'];
 const projectFields = ['service', 'district', 'scale', 'message', 'attachment'];
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const maxAttachmentBytes = 10 * 1024 * 1024;
+
+function getAttachmentError(file: File | null): string | null {
+    if (!file) return null;
+    const tooLarge = file.size > maxAttachmentBytes;
+    const badType = !allowedFiles.some((ext) => file.name.toLowerCase().endsWith(`.${ext}`));
+    return tooLarge || badType ? 'Choose a listed file type no larger than 10 MB.' : null;
+}
 
 export default function Contact({ selectedService }: ContactProps) {
     const { props } = usePage<SharedData>();
@@ -91,9 +107,12 @@ export default function Contact({ selectedService }: ContactProps) {
         {
             icon: Phone,
             label: 'Phone',
-            value: site.contact.phones.join('  /  '),
-            href: `tel:${site.contact.phones[0].replace(/\s+/g, '')}`,
-            copyValue: site.contact.phones[0],
+            // Each number gets its own tel link and copy action so neither is misleading.
+            lines: site.contact.phones.map((number) => ({
+                value: number,
+                href: `tel:${number.replace(/\s+/g, '')}`,
+                copyValue: number,
+            })),
         },
         {
             icon: Mail,
@@ -128,6 +147,42 @@ export default function Contact({ selectedService }: ContactProps) {
         });
     }
 
+    // Step 1: project message is required; attachment (if any) must match type/size rules.
+    // Errors are set for every invalid field, then focus moves to the first invalid field in DOM order.
+    const validateProjectStep = (): boolean => {
+        const messageError = data.message.trim() ? null : 'Describe the survey you need.';
+        const fileError = getAttachmentError(data.attachment);
+        if (messageError) setError('message', messageError);
+        if (fileError) setError('attachment', fileError);
+        if (messageError) {
+            document.getElementById('contact-message')?.focus();
+            return false;
+        }
+        if (fileError) {
+            fileInputRef.current?.focus();
+            return false;
+        }
+        return true;
+    };
+
+    // Step 2: name and email are required; email must be a valid format.
+    const validateContactStep = (): boolean => {
+        const nameError = data.name.trim() ? null : 'Enter your full name.';
+        const email = data.email.trim();
+        const emailError = !email ? 'Enter your email address.' : !emailPattern.test(email) ? 'Enter a valid email address.' : null;
+        if (nameError) setError('name', nameError);
+        if (emailError) setError('email', emailError);
+        if (nameError) {
+            document.getElementById('contact-name')?.focus();
+            return false;
+        }
+        if (emailError) {
+            document.getElementById('contact-email')?.focus();
+            return false;
+        }
+        return true;
+    };
+
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (processing) return;
@@ -135,32 +190,17 @@ export default function Contact({ selectedService }: ContactProps) {
         setSubmittedLocally(false);
 
         if (step === 1) {
-            const file = data.attachment;
-            const invalidFile = file && (file.size > 10 * 1024 * 1024 || !allowedFiles.some((ext) => file.name.toLowerCase().endsWith(`.${ext}`)));
-            if (invalidFile) setError('attachment', 'Choose a listed file type no larger than 10 MB.');
-            if (!data.message.trim()) {
-                setError('message', 'Describe the survey you need.');
-                document.getElementById('contact-message')?.focus();
-                return;
-            }
-            if (invalidFile) {
-                fileInputRef.current?.focus();
-                return;
-            }
-            showStep(2);
+            if (validateProjectStep()) showStep(2);
             return;
         }
 
-        if (!data.name.trim()) {
-            setError('name', 'Enter your full name.');
-            document.getElementById('contact-name')?.focus();
-            return;
-        }
+        if (!validateContactStep()) return;
 
         post(route('enquiries.store'), {
             forceFormData: true,
             preserveScroll: true,
             onError: (validationErrors) => {
+                // Server errors are preserved as-is; only the step choice changes so they are visible.
                 showStep(projectFields.some((field) => validationErrors[field]) ? 1 : 2);
             },
             onSuccess: () => {
@@ -190,6 +230,9 @@ export default function Contact({ selectedService }: ContactProps) {
     const inputClass =
         'min-w-0 w-full scroll-my-28 rounded-lg border border-brand-200 bg-brand-50/30 px-3 py-2.5 text-base sm:text-sm text-ink-900 outline-none placeholder:text-ink-900/70 focus:border-brand-600 focus:bg-white focus:ring-3 focus:ring-brand-200/60';
     const labelClass = 'mb-1.5 block text-xs font-bold tracking-wider text-ink-900/80 uppercase';
+    const optionalHintClass = 'text-ink-900/70 font-normal normal-case';
+    const copyButtonClass =
+        'border-brand-100 bg-brand-50/50 text-ink-900/70 hover:border-brand-200 hover:bg-brand-100 hover:text-brand-700 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-colors';
 
     return (
         <section id="contact" className="bg-brand-50/60 relative overflow-hidden py-12 sm:py-16 lg:py-20">
@@ -205,6 +248,9 @@ export default function Contact({ selectedService }: ContactProps) {
                 <div className="mt-8 grid grid-cols-1 items-start gap-8 sm:mt-12 sm:gap-10 lg:grid-cols-12">
                     {/* Left contact info & map */}
                     <div className="min-w-0 space-y-4 lg:col-span-5">
+                        <p className="sr-only" role="status" aria-live="polite">
+                            {copiedLabel ? `Copied ${copiedLabel}` : ''}
+                        </p>
                         {details.map((detail) => {
                             const isCopied = copiedLabel === detail.label;
                             return (
@@ -212,13 +258,43 @@ export default function Contact({ selectedService }: ContactProps) {
                                     key={detail.label}
                                     className="group border-brand-100 hover:border-brand-200 hover:shadow-brand-100/70 flex items-center justify-between gap-4 rounded-2xl border bg-white p-4 shadow-xs transition-all hover:shadow-md sm:p-5"
                                 >
-                                    <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
+                                    <div className="flex min-w-0 flex-1 items-center gap-3.5 sm:gap-4">
                                         <div className="bg-brand-50 text-brand-700 ring-brand-100 group-hover:bg-brand-600 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ring-1 transition-colors group-hover:text-white sm:h-12 sm:w-12">
                                             <detail.icon className="h-5 w-5" />
                                         </div>
-                                        <div className="min-w-0">
+                                        <div className="min-w-0 flex-1">
                                             <p className="text-ink-900/70 text-xs font-bold tracking-[0.16em] uppercase">{detail.label}</p>
-                                            {detail.href ? (
+                                            {detail.lines ? (
+                                                <ul className="mt-1 space-y-1.5">
+                                                    {detail.lines.map((line) => {
+                                                        const isLineCopied = copiedLabel === line.value;
+                                                        return (
+                                                            <li key={line.value} className="flex items-center justify-between gap-3">
+                                                                <a
+                                                                    href={line.href}
+                                                                    aria-label={`Call ${line.value}`}
+                                                                    className="text-ink-900 hover:text-brand-700 block text-sm font-semibold [overflow-wrap:anywhere] sm:text-base"
+                                                                >
+                                                                    {line.value}
+                                                                </a>
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() => handleCopy(line.value, line.copyValue)}
+                                                                    aria-label={`Copy phone number ${line.value}`}
+                                                                    title={isLineCopied ? 'Copied' : `Copy ${line.value}`}
+                                                                    className={copyButtonClass}
+                                                                >
+                                                                    {isLineCopied ? (
+                                                                        <Check className="h-5 w-5 text-emerald-600" />
+                                                                    ) : (
+                                                                        <Copy className="h-5 w-5" />
+                                                                    )}
+                                                                </button>
+                                                            </li>
+                                                        );
+                                                    })}
+                                                </ul>
+                                            ) : detail.href ? (
                                                 <a
                                                     href={detail.href}
                                                     className="text-ink-900 hover:text-brand-700 block text-sm font-semibold [overflow-wrap:anywhere] sm:text-base"
@@ -232,15 +308,15 @@ export default function Contact({ selectedService }: ContactProps) {
                                             )}
                                         </div>
                                     </div>
-                                    {detail.copyValue && (
+                                    {!detail.lines && detail.copyValue && (
                                         <button
                                             type="button"
                                             onClick={() => handleCopy(detail.label, detail.copyValue!)}
                                             aria-label={`Copy ${detail.label}`}
                                             title={isCopied ? 'Copied' : `Copy ${detail.label}`}
-                                            className="border-brand-100 bg-brand-50/50 text-ink-900/70 hover:border-brand-200 hover:bg-brand-100 hover:text-brand-700 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors"
+                                            className={copyButtonClass}
                                         >
-                                            {isCopied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+                                            {isCopied ? <Check className="h-5 w-5 text-emerald-600" /> : <Copy className="h-5 w-5" />}
                                         </button>
                                     )}
                                 </div>
@@ -257,7 +333,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                     <a
                                         key={number}
                                         href={`tel:${number.replace(/\s+/g, '')}`}
-                                        className="hover:bg-gold-500 hover:text-ink-900 hover:ring-gold-500 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white ring-1 ring-white/15 transition-colors"
+                                        className="hover:bg-gold-500 hover:text-ink-900 hover:ring-gold-500 inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white ring-1 ring-white/15 transition-colors"
                                     >
                                         <Phone className="h-3.5 w-3.5" />
                                         {number}
@@ -267,7 +343,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                     href={buildWhatsAppUrl()}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 rounded-full bg-[#0E7A6D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#096956]"
+                                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0E7A6D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#096956]"
                                 >
                                     <WhatsAppIcon className="h-3.5 w-3.5" />
                                     WhatsApp
@@ -303,6 +379,7 @@ export default function Contact({ selectedService }: ContactProps) {
                     {/* Right structured enquiry / quote form */}
                     <form
                         onSubmit={handleSubmit}
+                        noValidate
                         aria-labelledby="quote-step"
                         onChange={() => setSubmittedLocally(false)}
                         className="border-brand-100 shadow-brand-100/60 order-first min-w-0 rounded-2xl border bg-white p-4 shadow-xl sm:p-8 lg:order-last lg:col-span-7 lg:p-10"
@@ -334,6 +411,12 @@ export default function Contact({ selectedService }: ContactProps) {
                             <div className={`h-1 flex-1 ${step === 2 ? 'bg-gold-500' : 'bg-brand-100'}`} />
                         </div>
 
+                        {/* Keep the visual asterisk legend, but give screen readers a direct explanation. */}
+                        <p className="text-ink-900/70 mt-4 text-xs leading-relaxed">
+                            <span aria-hidden="true">* marks required fields. All other fields are optional.</span>
+                            <span className="sr-only">All fields are optional unless marked as required.</span>
+                        </p>
+
                         {submittedLocally && (
                             <div
                                 role="status"
@@ -361,7 +444,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                 <div className="grid gap-4 sm:grid-cols-2">
                                     <div>
                                         <label htmlFor="contact-name" className={labelClass}>
-                                            Full Name *
+                                            Full Name <span aria-hidden="true">*</span>
                                         </label>
                                         <input
                                             id="contact-name"
@@ -370,7 +453,11 @@ export default function Contact({ selectedService }: ContactProps) {
                                             maxLength={120}
                                             required
                                             value={data.name}
-                                            onChange={(e) => setData('name', e.target.value)}
+                                            onChange={(e) => {
+                                                setData('name', e.target.value);
+                                                // Clear the error once the field is corrected; leave other (server) errors untouched.
+                                                if (e.target.value.trim()) clearErrors('name');
+                                            }}
                                             className={inputClass}
                                             placeholder="Your name"
                                         />
@@ -378,7 +465,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                     </div>
                                     <div>
                                         <label htmlFor="contact-email" className={labelClass}>
-                                            Email Address *
+                                            Email Address <span aria-hidden="true">*</span>
                                         </label>
                                         <input
                                             id="contact-email"
@@ -388,7 +475,10 @@ export default function Contact({ selectedService }: ContactProps) {
                                             type="email"
                                             required
                                             value={data.email}
-                                            onChange={(e) => setData('email', e.target.value)}
+                                            onChange={(e) => {
+                                                setData('email', e.target.value);
+                                                if (emailPattern.test(e.target.value.trim())) clearErrors('email');
+                                            }}
                                             className={inputClass}
                                             placeholder="you@example.com"
                                         />
@@ -398,7 +488,7 @@ export default function Contact({ selectedService }: ContactProps) {
 
                                 <div>
                                     <label htmlFor="contact-phone" className={labelClass}>
-                                        Phone <span className="text-ink-900/70 font-normal normal-case">(optional)</span>
+                                        Phone <span className={optionalHintClass}>(optional)</span>
                                     </label>
                                     <input
                                         id="contact-phone"
@@ -419,7 +509,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                 <legend className="sr-only">Project details</legend>
                                 <div className="min-w-0">
                                     <label htmlFor="contact-service" className={labelClass}>
-                                        Service Needed
+                                        Service Needed <span className={optionalHintClass}>(optional)</span>
                                     </label>
                                     <select
                                         id="contact-service"
@@ -441,7 +531,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                 <div className="grid gap-4 sm:grid-cols-2">
                                     <div>
                                         <label htmlFor="contact-district" className={labelClass}>
-                                            District / Site Location
+                                            District / Site Location <span className={optionalHintClass}>(optional)</span>
                                         </label>
                                         <input
                                             id="contact-district"
@@ -456,7 +546,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                     </div>
                                     <div>
                                         <label htmlFor="contact-scale" className={labelClass}>
-                                            Claims / Area Size
+                                            Claims / Area Size <span className={optionalHintClass}>(optional)</span>
                                         </label>
                                         <input
                                             id="contact-scale"
@@ -473,7 +563,7 @@ export default function Contact({ selectedService }: ContactProps) {
 
                                 <div>
                                     <label htmlFor="contact-message" className={labelClass}>
-                                        Project Details *
+                                        Project Details <span aria-hidden="true">*</span>
                                     </label>
                                     <textarea
                                         id="contact-message"
@@ -482,7 +572,10 @@ export default function Contact({ selectedService }: ContactProps) {
                                         required
                                         rows={4}
                                         value={data.message}
-                                        onChange={(e) => setData('message', e.target.value)}
+                                        onChange={(e) => {
+                                            setData('message', e.target.value);
+                                            if (e.target.value.trim()) clearErrors('message');
+                                        }}
                                         className={inputClass}
                                         placeholder="Tell us about your site location, survey type, and timeline..."
                                     />
@@ -492,7 +585,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                 {/* Optional file attachment */}
                                 <div>
                                     <label htmlFor="contact-attachment" className={labelClass}>
-                                        Supporting document <span className="text-ink-900/75 font-normal normal-case">(optional, up to 10 MB)</span>
+                                        Supporting document <span className={optionalHintClass}>(optional)</span>
                                     </label>
                                     <div className="border-brand-200 bg-brand-50/30 flex flex-wrap items-center gap-3 rounded-xl border border-dashed px-4 py-3">
                                         <Paperclip className="text-brand-600 h-4 w-4 shrink-0" />
@@ -500,11 +593,20 @@ export default function Contact({ selectedService }: ContactProps) {
                                             ref={fileInputRef}
                                             id="contact-attachment"
                                             {...fieldA11yProps('attachment')}
+                                            aria-describedby={[errors.attachment ? fieldErrorId('attachment') : null, 'contact-attachment-hint']
+                                                .filter(Boolean)
+                                                .join(' ')}
                                             type="file"
                                             accept={allowedFiles.map((ext) => `.${ext}`).join(',')}
                                             onChange={(e) => {
-                                                setData('attachment', e.target.files?.[0] ?? null);
-                                                clearErrors('attachment');
+                                                const file = e.target.files?.[0] ?? null;
+                                                setData('attachment', file);
+                                                const fileError = getAttachmentError(file);
+                                                if (fileError) {
+                                                    setError('attachment', fileError);
+                                                } else {
+                                                    clearErrors('attachment');
+                                                }
                                             }}
                                             className="text-ink-900/70 file:bg-brand-100 file:text-brand-700 hover:file:bg-brand-200 w-0 min-w-0 flex-1 scroll-my-28 text-xs file:mr-3 file:rounded-lg file:border-0 file:px-3 file:py-2 file:text-xs file:font-semibold"
                                         />
@@ -517,13 +619,15 @@ export default function Contact({ selectedService }: ContactProps) {
                                                     if (fileInputRef.current) fileInputRef.current.value = '';
                                                 }}
                                                 aria-label="Remove attachment"
-                                                className="text-ink-900/70 hover:bg-brand-100 hover:text-ink-900 rounded-lg p-1"
+                                                className="text-ink-900/70 hover:bg-brand-100 hover:text-ink-900 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors"
                                             >
-                                                <X className="h-4 w-4" />
+                                                <X className="h-5 w-5" />
                                             </button>
                                         )}
                                     </div>
-                                    <p className="text-ink-900/75 mt-1.5 text-xs">{allowedFiles.join(', ').toUpperCase()}</p>
+                                    <p id="contact-attachment-hint" className="text-ink-900/75 mt-1.5 text-xs">
+                                        {allowedFiles.join(', ').toUpperCase()} — up to 10 MB
+                                    </p>
                                     {renderFieldError('attachment')}
                                 </div>
                             </fieldset>

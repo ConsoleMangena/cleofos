@@ -49,7 +49,7 @@ export default function Faq() {
                             <div
                                 key={item.q}
                                 className={`overflow-hidden rounded-2xl border transition-colors ${
-                                    isOpen ? 'border-brand-200 bg-brand-50/40 shadow-sm' : 'border-brand-100 bg-white hover:border-brand-200'
+                                    isOpen ? 'border-brand-200 bg-brand-50/40 shadow-sm' : 'border-brand-100 hover:border-brand-200 bg-white'
                                 }`}
                             >
                                 <button
@@ -60,9 +60,9 @@ export default function Faq() {
                                     aria-controls={answerId}
                                     className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
                                 >
-                                    <span className="font-display text-base font-bold text-ink-900 sm:text-lg">{item.q}</span>
+                                    <span className="font-display text-ink-900 text-base font-bold sm:text-lg">{item.q}</span>
                                     <ChevronDown
-                                        className={`h-5 w-5 shrink-0 text-brand-700 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+                                        className={`text-brand-700 h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:duration-300 ${isOpen ? 'rotate-180' : ''}`}
                                     />
                                 </button>
                                 <div
@@ -70,12 +70,12 @@ export default function Faq() {
                                     role="region"
                                     aria-labelledby={questionId}
                                     aria-hidden={!isOpen}
-                                    className={`grid transition-all duration-300 ease-out ${
+                                    className={`grid motion-safe:transition-all motion-safe:duration-300 motion-safe:ease-out ${
                                         isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                                     }`}
                                 >
                                     <div className="overflow-hidden">
-                                        <p className="px-5 pb-5 text-sm leading-relaxed text-ink-900/70 sm:px-6">{item.a}</p>
+                                        <p className="text-ink-900/70 px-5 pb-5 text-sm leading-relaxed sm:px-6">{item.a}</p>
                                     </div>
                                 </div>
                             </div>

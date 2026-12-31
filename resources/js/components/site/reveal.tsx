@@ -7,17 +7,33 @@ interface RevealProps {
     delay?: number;
 }
 
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+
 export default function Reveal({ children, className = '', delay = 0 }: RevealProps) {
     const ref = useRef<HTMLDivElement | null>(null);
     const [visible, setVisible] = useState(false);
+    // Initialize consistently for SSR; the effect below syncs the preference after hydration.
+    // app.css keeps reveal content visible during the initial reduced-motion render.
+    const [reducedMotion, setReducedMotion] = useState(false);
+
+    useEffect(() => {
+        const motion = window.matchMedia(reducedMotionQuery);
+        const sync = () => {
+            setReducedMotion(motion.matches);
+            // If the preference turns on mid-session, reveal everything at once.
+            if (motion.matches) setVisible(true);
+        };
+        sync();
+        motion.addEventListener('change', sync);
+        return () => motion.removeEventListener('change', sync);
+    }, []);
 
     useEffect(() => {
         const el = ref.current;
-        if (!el) return;
+        if (!el || visible || reducedMotion) return;
 
-        // Never hide content from users who prefer reduced motion,
-        // or from browsers without IntersectionObserver support.
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        // Never hide content from browsers without IntersectionObserver support.
+        if (!('IntersectionObserver' in window)) {
             setVisible(true);
             return;
         }
@@ -34,15 +50,19 @@ export default function Reveal({ children, className = '', delay = 0 }: RevealPr
 
         observer.observe(el);
         return () => observer.disconnect();
-    }, []);
+    }, [visible, reducedMotion]);
+
+    // Once synced, reduced-motion users get neither the hidden state nor a transition.
+    // The stylesheet covers the initial render before the media query effect runs.
+    const hidden = !visible && !reducedMotion;
 
     return (
         <div
             ref={ref}
             data-reveal
-            style={{ transitionDelay: `${delay}ms` }}
-            className={`transition-all duration-700 ease-out ${
-                visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+            style={reducedMotion ? undefined : { transitionDelay: `${delay}ms` }}
+            className={`${reducedMotion ? '' : 'transition-all duration-700 ease-out'} ${
+                hidden ? 'translate-y-6 opacity-0' : 'translate-y-0 opacity-100'
             } ${className}`}
         >
             {children}

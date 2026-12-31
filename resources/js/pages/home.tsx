@@ -24,8 +24,15 @@ export default function Home() {
                 <meta name="description" content={`${site.name}. ${site.intro} ${site.tagline}.`} />
             </Head>
             <div className="min-h-screen overflow-x-clip bg-white font-sans antialiased">
+                {/* Visible-on-focus skip link; hidden above the viewport until focused. */}
+                <a
+                    href="#main-content"
+                    className="bg-ink-900 fixed top-3 left-3 z-[100] -translate-y-24 rounded-lg px-4 py-2.5 text-sm font-bold text-white shadow-lg focus:translate-y-0 motion-safe:transition-transform"
+                >
+                    Skip to main content
+                </a>
                 <SiteHeader />
-                <main>
+                <main id="main-content" tabIndex={-1} className="outline-none">
                     <Hero />
                     <Services onSelectService={(title) => setSelectedService({ title })} />
                     <Projects />

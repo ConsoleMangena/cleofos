@@ -263,10 +263,11 @@
         scroll-behavior: auto;
     }
 
-    /* Belt-and-braces: never leave reveal content hidden */
+    /* Belt-and-braces: never leave reveal content hidden or mid-transition */
     [data-reveal] {
         opacity: 1 !important;
         transform: none !important;
+        transition: none !important;
     }
 }
 

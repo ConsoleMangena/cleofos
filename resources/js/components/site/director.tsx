@@ -21,13 +21,20 @@ export default function Director() {
                                 <div className="bg-ink-900 relative px-6 pt-8 pb-6 text-center sm:px-8 sm:pt-10 sm:pb-8">
                                     <CornerMarks className="border-gold-500/40" />
                                     <div className="border-gold-500/40 bg-brand-700/80 relative mx-auto flex h-24 w-24 items-center justify-center rounded-full border shadow-lg ring-4 shadow-black/30 ring-white/10 sm:h-28 sm:w-28">
+                                        {/* No approved photo: show the director's initials; the name is announced in the text below. */}
                                         {directorPhoto ? (
                                             <img className="size-full rounded-full object-cover" alt={director.name} src={asset(directorPhoto)} />
                                         ) : (
-                                            <Award className="text-gold-400 size-12" />
+                                            <span
+                                                aria-hidden="true"
+                                                className="font-display text-gold-400 text-4xl font-bold tracking-widest sm:text-5xl"
+                                            >
+                                                {director.initials}
+                                            </span>
                                         )}
                                     </div>
-                                    <h3 className="font-display mt-5 text-xl font-bold text-white sm:mt-6 sm:text-2xl">{director.name}</h3>
+                                    {/* Non-heading name treatment: keeps the section H2 (biography column) as the first heading in DOM order. */}
+                                    <p className="font-display mt-5 text-xl font-bold text-white sm:mt-6 sm:text-2xl">{director.name}</p>
                                     <p className="text-gold-400 mt-1.5 text-xs font-bold tracking-[0.22em] uppercase">{director.role}</p>
                                 </div>
 
