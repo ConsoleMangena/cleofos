@@ -43,6 +43,8 @@ export default function Faq() {
                 <Reveal delay={100} className="mt-10 space-y-3 sm:mt-14">
                     {faqs.map((item, idx) => {
                         const isOpen = openIndex === idx;
+                        const questionId = `faq-question-${idx}`;
+                        const answerId = `faq-answer-${idx}`;
                         return (
                             <div
                                 key={item.q}
@@ -51,9 +53,11 @@ export default function Faq() {
                                 }`}
                             >
                                 <button
+                                    id={questionId}
                                     type="button"
                                     onClick={() => setOpenIndex(isOpen ? null : idx)}
                                     aria-expanded={isOpen}
+                                    aria-controls={answerId}
                                     className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
                                 >
                                     <span className="font-display text-base font-bold text-ink-900 sm:text-lg">{item.q}</span>
@@ -62,6 +66,10 @@ export default function Faq() {
                                     />
                                 </button>
                                 <div
+                                    id={answerId}
+                                    role="region"
+                                    aria-labelledby={questionId}
+                                    aria-hidden={!isOpen}
                                     className={`grid transition-all duration-300 ease-out ${
                                         isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                                     }`}

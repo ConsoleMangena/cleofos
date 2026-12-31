@@ -66,7 +66,11 @@ export default function Technology() {
                 </div>
                 <div className="text-center">
                     <h3 className="font-display text-2xl font-bold">Coverage across Zimbabwe</h3>
-                    <div className="relative mx-auto aspect-[330/310] max-w-[360px]">
+                    <div
+                        role="img"
+                        aria-label="Simplified map of Zimbabwe showing Cleofos coverage locations"
+                        className="relative mx-auto aspect-[330/310] max-w-[360px]"
+                    >
                         {/* Simplified Natural Earth outline via johan/world.geo.json; equirectangular projection. */}
                         <svg viewBox="0 0 330 310" aria-hidden="true">
                             <polygon
@@ -75,24 +79,39 @@ export default function Technology() {
                             />
                         </svg>
                         {locations.map(([name, x, y], i) => (
+                            <span
+                                key={name}
+                                aria-hidden="true"
+                                style={{ left: `${x / 3.3}%`, top: `${y / 3.1}%` }}
+                                className={`absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink-900 transition-colors ${
+                                    active === i ? 'bg-gold-400' : 'bg-white'
+                                }`}
+                            />
+                        ))}
+                    </div>
+                    <div className="mt-4 flex flex-wrap justify-center gap-2" role="group" aria-label="Select a coverage location">
+                        {locations.map(([name], i) => (
                             <button
                                 key={name}
+                                type="button"
                                 aria-pressed={active === i}
                                 onClick={() => setActive(i)}
-                                style={{ left: `${x / 3.3}%`, top: `${y / 3.1}%` }}
-                                className="aria-pressed:text-gold-400 absolute flex size-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center justify-center text-xs font-bold text-white"
+                                className={`min-h-11 rounded-full border px-3 py-2 text-xs font-bold transition-colors ${
+                                    active === i
+                                        ? 'border-ink-900 bg-ink-900 text-gold-400'
+                                        : 'border-brand-200 bg-white text-ink-900 hover:border-brand-600 hover:text-brand-700'
+                                }`}
                             >
-                                <span className="border-ink-900 size-3 shrink-0 rounded-full border bg-current" />
-                                <span className="bg-ink-900 absolute top-7 rounded px-1">{name}</span>
+                                {name}
                             </button>
                         ))}
                     </div>
-                    <p aria-live="polite" className="text-sm">
+                    <p aria-live="polite" className="mt-4 text-sm">
                         {active === 0
                             ? `Office: ${site.contact.address}`
                             : `${locations[active][0]} · Enquire about travel and fieldwork dates from Kadoma.`}
                     </p>
-                    <a href="#quote-step" className="text-brand-700 mt-3 inline-block font-semibold underline">
+                    <a href="#contact" className="text-brand-700 mt-3 inline-block font-semibold underline">
                         Discuss site access
                     </a>
                 </div>

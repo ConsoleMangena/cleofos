@@ -55,7 +55,7 @@ export default function WhatsAppButton() {
                 rel="noopener noreferrer"
                 aria-label="Chat with Cleofos on WhatsApp"
                 title="Chat on WhatsApp"
-                className="fixed right-6 bottom-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#128C7E] text-white shadow-lg ring-2 shadow-black/25 ring-white/80 hover:bg-[#0E7A6D] focus-visible:ring-4 focus-visible:ring-[#128C7E]/50 motion-safe:transition-transform motion-safe:hover:scale-105 md:inline-flex"
+                className="fixed right-6 bottom-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#0E7A6D] text-white shadow-lg ring-2 shadow-black/25 ring-white/80 hover:bg-[#096956] focus-visible:ring-4 focus-visible:ring-[#0E7A6D]/50 motion-safe:transition-transform motion-safe:hover:scale-105 md:inline-flex"
                 style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
             >
                 <span className="relative flex h-7 w-7 items-center justify-center">

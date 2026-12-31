@@ -33,10 +33,8 @@ export default function Director() {
 
                                 <div className="p-7 sm:p-8">
                                     <div className="border-brand-100 mb-4 flex items-center justify-between border-b pb-3">
-                                        <span className="text-ink-900/50 text-[11px] font-bold tracking-[0.18em] uppercase">
-                                            Verified Credentials
-                                        </span>
-                                        <span className="bg-brand-50 text-brand-700 ring-brand-100 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1">
+                                        <span className="text-ink-900/70 text-xs font-bold tracking-[0.18em] uppercase">Verified Credentials</span>
+                                        <span className="bg-brand-50 text-brand-700 ring-brand-100 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1">
                                             <Award className="text-gold-500 h-3.5 w-3.5" />
                                             {site.contact.amsz}
                                         </span>
@@ -50,6 +48,7 @@ export default function Director() {
                                         ))}
                                     </ul>
                                     <div className="border-brand-100 mt-5 border-t pt-4">
+                                        <p className="text-ink-900/70 mb-1 text-xs font-bold tracking-[0.16em] uppercase">Director&apos;s email</p>
                                         <a
                                             href={`mailto:${director.email}`}
                                             className="text-brand-700 hover:text-ink-900 inline-flex items-center gap-2 text-sm font-medium transition-colors"

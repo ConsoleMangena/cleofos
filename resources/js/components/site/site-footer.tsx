@@ -8,7 +8,7 @@ export default function SiteFooter() {
     const year = new Date().getFullYear();
 
     return (
-        <footer className="relative bg-ink-900 text-brand-100/70">
+        <footer className="relative bg-ink-900 text-brand-100/80">
             {/* Top gradient accent rule */}
             <div aria-hidden="true" className="h-1 w-full bg-gradient-to-r from-brand-700 via-gold-500 to-brand-700" />
 
@@ -21,7 +21,7 @@ export default function SiteFooter() {
                         </div>
                         <div className="leading-tight">
                             <p className="font-display text-lg font-bold tracking-[0.06em] text-white">CLEOFOS</p>
-                            <p className="text-[10px] font-bold tracking-[0.2em] text-brand-300">MINING &amp; LAND SURVEYS</p>
+                            <p className="text-xs font-bold tracking-[0.16em] text-brand-300">MINING &amp; LAND SURVEYS</p>
                         </div>
                     </div>
                     <p className="mt-5 max-w-xs text-sm leading-relaxed text-brand-100/70">{site.intro}</p>
@@ -51,9 +51,9 @@ export default function SiteFooter() {
                 <div className="lg:col-span-3">
                     <h3 className="text-xs font-bold tracking-[0.2em] text-white uppercase">Services</h3>
                     <ul className="mt-4 space-y-2.5">
-                        {site.services.slice(0, 5).map((service) => (
+                        {site.services.slice(0, 5).map((service, index) => (
                             <li key={service.title}>
-                                <a href="#services" className="text-sm transition-colors hover:text-gold-400">
+                                <a href={`#service-${index + 1}`} className="text-sm transition-colors hover:text-gold-400">
                                     {service.title}
                                 </a>
                             </li>
@@ -82,11 +82,9 @@ export default function SiteFooter() {
                         <li className="flex items-start gap-2.5">
                             <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
                             <div className="flex flex-col gap-1">
+                                <span className="text-xs text-brand-100/80">General enquiries</span>
                                 <a href={`mailto:${site.contact.email}`} className="transition-colors hover:text-white">
                                     {site.contact.email}
-                                </a>
-                                <a href={`mailto:${site.contact.adminEmail}`} className="transition-colors hover:text-white">
-                                    {site.contact.adminEmail}
                                 </a>
                             </div>
                         </li>
@@ -110,10 +108,10 @@ export default function SiteFooter() {
                         &copy; {year} {site.name}. All rights reserved.
                     </p>
                     <div className="flex items-center gap-5">
-                        <span className="font-mono text-[11px] text-brand-100/50">{site.coordinates}</span>
+                        <span className="font-mono text-xs text-brand-100/70">{site.coordinates}</span>
                         <a
                             href="#home"
-                            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:border-gold-400/50 hover:text-gold-400"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-gold-400/50 hover:text-gold-400"
                         >
                             Back to top <ArrowUp className="h-3 w-3" />
                         </a>

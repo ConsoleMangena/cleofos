@@ -37,7 +37,7 @@ export default function Hero() {
                         key={file}
                         aria-hidden={index !== slide}
                         className={`absolute inset-x-0 top-0 -z-20 h-[65%] motion-safe:transition-opacity motion-safe:duration-1000 md:left-[13%] md:h-full ${
-                            index === 0 || slide === index ? 'opacity-100' : 'opacity-0'
+                            slide === index ? 'opacity-100' : 'opacity-0'
                         }`}
                     >
                         <source type="image/webp" srcSet={`${asset(`/images/${file}-800.webp`)} 800w, ${asset(`/images/${file}-1600.webp`)} 1600w`} />

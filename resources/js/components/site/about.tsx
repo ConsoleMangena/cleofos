@@ -26,7 +26,7 @@ export default function About() {
                     <div className="flex flex-col justify-between rounded-3xl border border-brand-100 bg-brand-50/40 p-5 sm:p-7 lg:col-span-5 lg:p-9">
                         <div className="space-y-5">
                             {site.about.map((paragraph) => (
-                                <p key={paragraph.slice(0, 32)} className="text-[15.5px] leading-relaxed text-ink-900/75">
+                                <p key={paragraph.slice(0, 32)} className="text-base leading-relaxed text-ink-900/75">
                                     {paragraph}
                                 </p>
                             ))}
@@ -38,11 +38,11 @@ export default function About() {
                                     <MapPin className="h-5 w-5" />
                                 </div>
                                 <div>
-                                    <p className="text-[11px] font-bold tracking-[0.16em] text-brand-700 uppercase">Head Office</p>
+                                    <p className="text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">Head Office</p>
                                     <p className="text-sm font-medium text-ink-900">{site.contact.address}</p>
                                 </div>
                             </div>
-                            <span className="rounded-full bg-white px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wide text-ink-900/70 ring-1 ring-brand-100">
+                            <span className="rounded-full bg-white px-3.5 py-1.5 font-mono text-xs font-semibold tracking-wide text-ink-900/70 ring-1 ring-brand-100">
                                 {site.coordinates}
                             </span>
                         </div>
@@ -75,7 +75,7 @@ export default function About() {
                                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-100 text-brand-700 transition-colors group-hover:bg-brand-600 group-hover:text-white">
                                     <Target className="h-6 w-6" />
                                 </div>
-                                <span className="font-display text-3xl font-bold text-brand-100 transition-colors group-hover:text-brand-200">01</span>
+                                <span aria-hidden="true" className="font-display text-3xl font-bold text-brand-600 transition-colors group-hover:text-brand-700">01</span>
                             </div>
                             <h3 className="mt-4 font-display text-2xl font-bold text-ink-900">Our Mission</h3>
                             <p className="mt-2.5 text-sm leading-relaxed text-ink-900/70">{site.mission}</p>
@@ -87,7 +87,7 @@ export default function About() {
                                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold-400/20 text-ink-900 transition-colors group-hover:bg-ink-900 group-hover:text-gold-400">
                                     <Eye className="h-6 w-6" />
                                 </div>
-                                <span className="font-display text-3xl font-bold text-brand-100 transition-colors group-hover:text-brand-200">02</span>
+                                <span aria-hidden="true" className="font-display text-3xl font-bold text-brand-600 transition-colors group-hover:text-brand-700">02</span>
                             </div>
                             <h3 className="mt-4 font-display text-2xl font-bold text-ink-900">Our Vision</h3>
                             <p className="mt-2.5 text-sm leading-relaxed text-ink-900/70">{site.vision}</p>
@@ -98,7 +98,7 @@ export default function About() {
                 {/* Core Values */}
                 <div className="mt-14">
                     <div className="flex flex-col items-center gap-3 text-center">
-                        <span className="text-[11px] font-bold tracking-[0.24em] text-brand-700 uppercase">Principles</span>
+                        <span className="text-xs font-bold tracking-[0.24em] text-brand-700 uppercase">Principles</span>
                         <h3 className="font-display text-2xl font-bold text-ink-900 sm:text-3xl">Our Core Values</h3>
                     </div>
 
@@ -112,7 +112,7 @@ export default function About() {
                                     </div>
                                     <div>
                                         <h4 className="font-display text-base font-bold text-ink-900">{value.title}</h4>
-                                        <p className="mt-1 text-[13px] leading-relaxed text-ink-900/60">{value.description}</p>
+                                        <p className="mt-1 text-sm leading-relaxed text-ink-900/75">{value.description}</p>
                                     </div>
                                 </div>
                             );

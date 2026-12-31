@@ -35,7 +35,7 @@ export default function Services({ onSelectService }: { onSelectService: (name: 
                                         <p className="text-ink-900/80 pt-2 leading-relaxed font-normal">{details[i]}</p>
                                     </details>
                                     <a
-                                        href="#quote-step"
+                                        href="#contact"
                                         onClick={() => onSelectService(title)}
                                         className="absolute top-0 right-0 flex items-center gap-1 py-2 hover:underline"
                                     >

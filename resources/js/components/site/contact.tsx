@@ -20,6 +20,20 @@ interface ContactProps {
     selectedService?: { title: string };
 }
 
+type ContactFormData = {
+    name: string;
+    email: string;
+    phone: string;
+    service: string;
+    district: string;
+    scale: string;
+    message: string;
+    website: string;
+    attachment: File | null;
+};
+
+type ContactField = keyof ContactFormData;
+
 const allowedFiles = ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'dxf', 'kml', 'kmz', 'zip'];
 const projectFields = ['service', 'district', 'scale', 'message', 'attachment'];
 
@@ -33,17 +47,7 @@ export default function Contact({ selectedService }: ContactProps) {
     const [copiedLabel, setCopiedLabel] = useState<string | null>(null);
     const [submittedLocally, setSubmittedLocally] = useState(false);
 
-    const { data, setData, post, processing, errors, reset, clearErrors, setError } = useForm<{
-        name: string;
-        email: string;
-        phone: string;
-        service: string;
-        district: string;
-        scale: string;
-        message: string;
-        website: string;
-        attachment: File | null;
-    }>({
+    const { data, setData, post, processing, errors, reset, clearErrors, setError } = useForm<ContactFormData>({
         name: '',
         email: '',
         phone: '',
@@ -54,6 +58,20 @@ export default function Contact({ selectedService }: ContactProps) {
         website: '',
         attachment: null,
     });
+
+    const fieldErrorId = (field: ContactField) => `contact-${field}-error`;
+    const fieldA11yProps = (field: ContactField) => ({
+        'aria-invalid': errors[field] ? true : undefined,
+        'aria-describedby': errors[field] ? fieldErrorId(field) : undefined,
+    });
+    const renderFieldError = (field: ContactField) => {
+        const message = errors[field];
+        return message ? (
+            <p id={fieldErrorId(field)} role="alert" className="mt-1 text-xs text-red-600">
+                {message}
+            </p>
+        ) : null;
+    };
 
     useEffect(() => {
         if (selectedService) {
@@ -79,17 +97,10 @@ export default function Contact({ selectedService }: ContactProps) {
         },
         {
             icon: Mail,
-            label: 'Email',
+            label: 'General enquiries',
             value: site.contact.email,
             href: `mailto:${site.contact.email}`,
             copyValue: site.contact.email,
-        },
-        {
-            icon: Mail,
-            label: 'Admin',
-            value: site.contact.adminEmail,
-            href: `mailto:${site.contact.adminEmail}`,
-            copyValue: site.contact.adminEmail,
         },
         {
             icon: Award,
@@ -153,7 +164,7 @@ export default function Contact({ selectedService }: ContactProps) {
                 showStep(projectFields.some((field) => validationErrors[field]) ? 1 : 2);
             },
             onSuccess: () => {
-                reset('name', 'email', 'phone', 'district', 'scale', 'message', 'attachment');
+                reset('name', 'email', 'phone', 'service', 'district', 'scale', 'message', 'website', 'attachment');
                 if (fileInputRef.current) {
                     fileInputRef.current.value = '';
                 }
@@ -177,7 +188,7 @@ export default function Contact({ selectedService }: ContactProps) {
     };
 
     const inputClass =
-        'min-w-0 w-full scroll-my-28 rounded-lg border border-brand-200 bg-brand-50/30 px-3 py-2.5 text-base sm:text-sm text-ink-900 outline-none placeholder:text-ink-900/55 focus:border-brand-600 focus:bg-white focus:ring-3 focus:ring-brand-200/60';
+        'min-w-0 w-full scroll-my-28 rounded-lg border border-brand-200 bg-brand-50/30 px-3 py-2.5 text-base sm:text-sm text-ink-900 outline-none placeholder:text-ink-900/70 focus:border-brand-600 focus:bg-white focus:ring-3 focus:ring-brand-200/60';
     const labelClass = 'mb-1.5 block text-xs font-bold tracking-wider text-ink-900/80 uppercase';
 
     return (
@@ -206,7 +217,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                             <detail.icon className="h-5 w-5" />
                                         </div>
                                         <div className="min-w-0">
-                                            <p className="text-ink-900/45 text-[11px] font-bold tracking-[0.16em] uppercase">{detail.label}</p>
+                                            <p className="text-ink-900/70 text-xs font-bold tracking-[0.16em] uppercase">{detail.label}</p>
                                             {detail.href ? (
                                                 <a
                                                     href={detail.href}
@@ -227,7 +238,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                             onClick={() => handleCopy(detail.label, detail.copyValue!)}
                                             aria-label={`Copy ${detail.label}`}
                                             title={isCopied ? 'Copied' : `Copy ${detail.label}`}
-                                            className="border-brand-100 bg-brand-50/50 text-ink-900/60 hover:border-brand-200 hover:bg-brand-100 hover:text-brand-700 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors"
+                                            className="border-brand-100 bg-brand-50/50 text-ink-900/70 hover:border-brand-200 hover:bg-brand-100 hover:text-brand-700 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors"
                                         >
                                             {isCopied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
                                         </button>
@@ -237,7 +248,7 @@ export default function Contact({ selectedService }: ContactProps) {
                         })}
 
                         <div className="border-ink-900/10 bg-ink-900 shadow-ink-900/10 rounded-2xl border p-5 text-white shadow-lg sm:p-6">
-                            <p className="text-gold-400 text-[11px] font-bold tracking-[0.2em] uppercase">Direct Call &amp; WhatsApp</p>
+                            <p className="text-gold-400 text-xs font-bold tracking-[0.2em] uppercase">Direct Call &amp; WhatsApp</p>
                             <p className="text-brand-100/80 mt-2 text-sm leading-relaxed">
                                 Prefer to speak directly with our team? Call or message us on WhatsApp below.
                             </p>
@@ -256,7 +267,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                     href={buildWhatsAppUrl()}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#20BD5A]"
+                                    className="inline-flex items-center gap-2 rounded-full bg-[#0E7A6D] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#096956]"
                                 >
                                     <WhatsAppIcon className="h-3.5 w-3.5" />
                                     WhatsApp
@@ -275,7 +286,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                     href="https://www.google.com/maps/search/?api=1&query=-18.336002872163903,29.911763703318545"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-brand-700 text-[11px] font-semibold hover:underline"
+                                    className="text-brand-700 text-xs font-semibold hover:underline"
                                 >
                                     Open in Google Maps →
                                 </a>
@@ -354,6 +365,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                         </label>
                                         <input
                                             id="contact-name"
+                                            {...fieldA11yProps('name')}
                                             autoComplete="name"
                                             maxLength={120}
                                             required
@@ -362,7 +374,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                             className={inputClass}
                                             placeholder="Your name"
                                         />
-                                        {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
+                                        {renderFieldError('name')}
                                     </div>
                                     <div>
                                         <label htmlFor="contact-email" className={labelClass}>
@@ -370,6 +382,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                         </label>
                                         <input
                                             id="contact-email"
+                                            {...fieldA11yProps('email')}
                                             autoComplete="email"
                                             maxLength={160}
                                             type="email"
@@ -379,16 +392,17 @@ export default function Contact({ selectedService }: ContactProps) {
                                             className={inputClass}
                                             placeholder="you@example.com"
                                         />
-                                        {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
+                                        {renderFieldError('email')}
                                     </div>
                                 </div>
 
                                 <div>
                                     <label htmlFor="contact-phone" className={labelClass}>
-                                        Phone <span className="text-ink-900/40 font-normal normal-case">(optional)</span>
+                                        Phone <span className="text-ink-900/70 font-normal normal-case">(optional)</span>
                                     </label>
                                     <input
                                         id="contact-phone"
+                                        {...fieldA11yProps('phone')}
                                         autoComplete="tel"
                                         maxLength={40}
                                         type="tel"
@@ -397,7 +411,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                         className={inputClass}
                                         placeholder="e.g. 077 000 0000"
                                     />
-                                    {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
+                                    {renderFieldError('phone')}
                                 </div>
                             </fieldset>
 
@@ -409,6 +423,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                     </label>
                                     <select
                                         id="contact-service"
+                                        {...fieldA11yProps('service')}
                                         value={data.service}
                                         onChange={(e) => setData('service', e.target.value)}
                                         className={inputClass}
@@ -420,7 +435,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                             </option>
                                         ))}
                                     </select>
-                                    {errors.service && <p className="mt-1 text-xs text-red-600">{errors.service}</p>}
+                                    {renderFieldError('service')}
                                 </div>
 
                                 <div className="grid gap-4 sm:grid-cols-2">
@@ -430,13 +445,14 @@ export default function Contact({ selectedService }: ContactProps) {
                                         </label>
                                         <input
                                             id="contact-district"
+                                            {...fieldA11yProps('district')}
                                             maxLength={120}
                                             value={data.district}
                                             onChange={(e) => setData('district', e.target.value)}
                                             className={inputClass}
                                             placeholder="e.g. Kadoma, Chegutu, Chakari"
                                         />
-                                        {errors.district && <p className="mt-1 text-xs text-red-600">{errors.district}</p>}
+                                        {renderFieldError('district')}
                                     </div>
                                     <div>
                                         <label htmlFor="contact-scale" className={labelClass}>
@@ -444,13 +460,14 @@ export default function Contact({ selectedService }: ContactProps) {
                                         </label>
                                         <input
                                             id="contact-scale"
+                                            {...fieldA11yProps('scale')}
                                             maxLength={120}
                                             value={data.scale}
                                             onChange={(e) => setData('scale', e.target.value)}
                                             className={inputClass}
                                             placeholder="e.g. 2 mining claims / 5 ha"
                                         />
-                                        {errors.scale && <p className="mt-1 text-xs text-red-600">{errors.scale}</p>}
+                                        {renderFieldError('scale')}
                                     </div>
                                 </div>
 
@@ -460,6 +477,7 @@ export default function Contact({ selectedService }: ContactProps) {
                                     </label>
                                     <textarea
                                         id="contact-message"
+                                        {...fieldA11yProps('message')}
                                         maxLength={4000}
                                         required
                                         rows={4}
@@ -468,19 +486,20 @@ export default function Contact({ selectedService }: ContactProps) {
                                         className={inputClass}
                                         placeholder="Tell us about your site location, survey type, and timeline..."
                                     />
-                                    {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}
+                                    {renderFieldError('message')}
                                 </div>
 
                                 {/* Optional file attachment */}
                                 <div>
                                     <label htmlFor="contact-attachment" className={labelClass}>
-                                        Supporting document <span className="text-ink-900/65 font-normal normal-case">(optional, up to 10 MB)</span>
+                                        Supporting document <span className="text-ink-900/75 font-normal normal-case">(optional, up to 10 MB)</span>
                                     </label>
                                     <div className="border-brand-200 bg-brand-50/30 flex flex-wrap items-center gap-3 rounded-xl border border-dashed px-4 py-3">
                                         <Paperclip className="text-brand-600 h-4 w-4 shrink-0" />
                                         <input
                                             ref={fileInputRef}
                                             id="contact-attachment"
+                                            {...fieldA11yProps('attachment')}
                                             type="file"
                                             accept={allowedFiles.map((ext) => `.${ext}`).join(',')}
                                             onChange={(e) => {
@@ -498,18 +517,14 @@ export default function Contact({ selectedService }: ContactProps) {
                                                     if (fileInputRef.current) fileInputRef.current.value = '';
                                                 }}
                                                 aria-label="Remove attachment"
-                                                className="text-ink-900/50 hover:bg-brand-100 hover:text-ink-900 rounded-lg p-1"
+                                                className="text-ink-900/70 hover:bg-brand-100 hover:text-ink-900 rounded-lg p-1"
                                             >
                                                 <X className="h-4 w-4" />
                                             </button>
                                         )}
                                     </div>
-                                    <p className="text-ink-900/65 mt-1.5 text-xs">{allowedFiles.join(', ').toUpperCase()}</p>
-                                    {errors.attachment && (
-                                        <p role="alert" className="mt-1 text-xs text-red-600">
-                                            {errors.attachment}
-                                        </p>
-                                    )}
+                                    <p className="text-ink-900/75 mt-1.5 text-xs">{allowedFiles.join(', ').toUpperCase()}</p>
+                                    {renderFieldError('attachment')}
                                 </div>
                             </fieldset>
 

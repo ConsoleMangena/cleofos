@@ -57,7 +57,7 @@ export default function SiteHeader() {
                     <img src={asset('/images/emblem.png')} alt="" className="size-11" />
                     <span className="font-display text-lg font-bold tracking-wider uppercase">
                         Cleofos
-                        <small className="text-brand-700 block font-sans text-[10px] font-semibold tracking-[.16em]">Mining & Land Surveys</small>
+                        <small className="text-brand-700 block font-sans text-xs font-semibold tracking-[.14em]">Mining & Land Surveys</small>
                     </span>
                 </a>
                 <button
@@ -114,7 +114,7 @@ export default function SiteHeader() {
                     )}
                     <a
                         className="border-brand-700 text-brand-700 hover:bg-brand-50 rounded-full border px-4 py-2.5 text-center font-semibold"
-                        href="#quote-step"
+                        href="#contact"
                     >
                         Get a Quote
                     </a>

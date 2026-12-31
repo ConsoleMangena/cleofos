@@ -44,7 +44,7 @@ export default function WhyUs() {
                                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400 ring-1 ring-gold-500/30 transition-colors group-hover:bg-gold-500 group-hover:text-ink-900">
                                         <Icon className="h-6 w-6" />
                                     </div>
-                                    <span className="font-mono text-xs font-semibold text-white/30">0{idx + 1}</span>
+                                    <span aria-hidden="true" className="font-mono text-xs font-semibold text-white/60">0{idx + 1}</span>
                                 </div>
                                 <h3 className="mt-5 font-display text-lg font-bold text-white">{item.title}</h3>
                                 <p className="mt-2 text-sm leading-relaxed text-brand-100/75">{item.description}</p>
@@ -58,7 +58,7 @@ export default function WhyUs() {
                     <div className="p-5 sm:p-8 lg:col-span-8 lg:p-10">
                         <div className="flex flex-col items-start justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
                             <div>
-                                <span className="text-[11px] font-bold tracking-[0.22em] text-gold-400 uppercase">How We Work</span>
+                                <span className="text-xs font-bold tracking-[0.22em] text-gold-400 uppercase">How We Work</span>
                                 <h3 className="mt-1.5 font-display text-xl font-bold text-white sm:text-2xl">From brief to certified declaration</h3>
                             </div>
                             <a
@@ -83,7 +83,7 @@ export default function WhyUs() {
                                     </div>
                                     <div>
                                         <h4 className="font-display text-lg font-bold text-white">{item.title}</h4>
-                                        <p className="mt-1.5 text-sm leading-relaxed text-brand-100/70">{item.description}</p>
+                                        <p className="mt-1.5 text-sm leading-relaxed text-brand-100/80">{item.description}</p>
                                     </div>
                                 </div>
                             ))}
