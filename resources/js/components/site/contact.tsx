@@ -272,19 +272,19 @@ export default function Contact({ selectedService }: ContactProps) {
                                     Find Us in Kadoma
                                 </span>
                                 <a
-                                    href="https://www.openstreetmap.org/?mlat=-18.3358&mlon=29.9153#map=15/-18.3358/29.9153"
+                                    href="https://www.google.com/maps/search/?api=1&query=-18.336002872163903,29.911763703318545"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-brand-700 text-[11px] font-semibold hover:underline"
                                 >
-                                    Open Map →
+                                    Open in Google Maps →
                                 </a>
                             </div>
                             <iframe
-                                title="Cleofos office location in Kadoma, Zimbabwe"
-                                src="https://www.openstreetmap.org/export/embed.html?bbox=29.895%2C-18.348%2C29.936%2C-18.324&layer=mapnik&marker=-18.3358%2C29.9153"
+                                title="Cleofos office location in Kadoma, Zimbabwe — Google Maps"
+                                src="https://www.google.com/maps?q=-18.336002872163903,29.911763703318545&z=16&output=embed"
                                 loading="lazy"
-                                className="h-48 w-full border-0 sm:h-56"
+                                className="h-64 w-full border-0 sm:h-80"
                             />
                         </div>
                     </div>

@@ -4,7 +4,7 @@ export const site = {
     tagline: 'Precision You Can Build On',
     industry: 'Mining & Land Surveys',
     location: 'Kadoma, Zimbabwe',
-    coordinates: '18°20′S · 29°54′E',
+    coordinates: '18°20′09.6″S · 29°54′42.3″E',
     highlights: [
         { value: '07', label: 'Core Surveying Services' },
         { value: 'ZW 3252', label: 'AMSZ Registration No.' },

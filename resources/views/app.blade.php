@@ -43,7 +43,7 @@
                     'addressLocality' => 'Kadoma',
                     'addressCountry' => 'ZW',
                 ],
-                'geo' => ['@type' => 'GeoCoordinates', 'latitude' => -18.3358, 'longitude' => 29.9153],
+                'geo' => ['@type' => 'GeoCoordinates', 'latitude' => -18.336002872163903, 'longitude' => 29.911763703318545],
                 'areaServed' => ['@type' => 'Country', 'name' => 'Zimbabwe'],
                 'founder' => [
                     '@type' => 'Person',

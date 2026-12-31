@@ -285,7 +285,7 @@ export default function AdminJobs({ jobs, filters, nextReference }: JobsPageProp
                                 <input
                                     value={createForm.data.coordinates}
                                     onChange={(e) => createForm.setData('coordinates', e.target.value)}
-                                    placeholder="e.g. 18°20'S 29°54'E"
+                                    placeholder="e.g. 18°20′09.6″S 29°54′42.3″E"
                                     className={inputClass}
                                 />
                             </div>
