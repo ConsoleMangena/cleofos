@@ -2,7 +2,11 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {{-- viewport-fit=cover lets env(safe-area-inset-*) resolve on notched phones --}}
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        {{-- The marketing site is light-only; this stops mobile auto-dark from
+             repainting the ink-900 hero and the native form controls. --}}
+        <meta name="color-scheme" content="light">
 
         <title inertia>{{ config('app.name', 'Cleofos (PVT) Ltd') }}</title>
         <meta name="description" content="Cleofos (PVT) Ltd: Mining & Land Surveys in Kadoma, Zimbabwe. Precise, reliable and professionally certified surveying solutions for mining, land administration and infrastructure development." />

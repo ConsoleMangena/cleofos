@@ -33,7 +33,8 @@ export const site = {
         'Cleofos Mining & Land Surveys is a Zimbabwean survey practice led by Foster Tadiwanashe Mukwirimba, a graduate of the Bachelor of Science Honours Degree in Geomatics, specialising in Surveying, from Midlands State University (MSU), Gweru.',
         'Cleofos was established to bring accurate, ethical, and technically sound surveying services to the mining and land development sectors in Zimbabwe. The name Cleofos reflects the personal commitment behind every project we take on.',
     ],
-    mission: 'To deliver precise, reliable, and professionally certified surveying solutions that support responsible mining, land administration, and infrastructure development across Zimbabwe.',
+    mission:
+        'To deliver precise, reliable, and professionally certified surveying solutions that support responsible mining, land administration, and infrastructure development across Zimbabwe.',
     vision: 'To grow into a leading mine and land surveying practice recognised for technical excellence, integrity, and innovation in geomatics across the region.',
     values: [
         {
@@ -131,7 +132,11 @@ export const site = {
     },
     contact: {
         address: '7 Warwick Street, Kadoma, Zimbabwe',
+        // Display strings, as they should read in copy.
         phones: ['077 660 5177', '0718 345 233'],
+        // Same numbers in E.164 for tel: links, so a diaspora or roaming
+        // client dials a number that actually connects. Index-matched to phones.
+        tel: ['+263776605177', '+263718345233'],
         email: 'info@cleofos.co.zw',
         adminEmail: 'admin@cleofos.co.zw',
         amsz: 'ZW 3252',
@@ -140,10 +145,10 @@ export const site = {
     },
     nav: [
         { label: 'Services', href: '#services' },
-        { label: 'Projects', href: '#projects' },
+        { label: 'Work', href: '#projects' },
         { label: 'About', href: '#about' },
-        { label: 'Why Us', href: '#why-us' },
-        { label: 'Director', href: '#director' },
+        { label: 'Coverage', href: '#coverage' },
+        { label: 'FAQ', href: '#faq' },
         { label: 'Contact', href: '#contact' },
     ],
 };

@@ -437,7 +437,7 @@ export default function Track({ job, downloadUrl, searched, lastQuery }: TrackPr
                             &copy; {new Date().getFullYear()} {site.name} · AMSZ Reg. No. {site.contact.amsz}
                         </p>
                         <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-                            <a href={`tel:${site.contact.phones[0].replace(/\s+/g, '')}`} className="hover:text-brand-700">
+                            <a href={`tel:${site.contact.tel[0]}`} className="hover:text-brand-700">
                                 {site.contact.phones[0]}
                             </a>
                             <a href={`mailto:${site.contact.email}`} className="hover:text-brand-700">

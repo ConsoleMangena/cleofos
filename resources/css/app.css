@@ -82,6 +82,30 @@
     --color-ink-900: #191430;
     --color-gold-400: #d9bd88;
     --color-gold-500: #c9a96a;
+
+    /* Utility colours: one token each, instead of ad-hoc hex values */
+    --color-whatsapp: #25d366;
+    --color-whatsapp-dark: #0e7a6d;
+    --color-success: #0f7b4f;
+
+    /*
+      Type scale. Every section heading used to hand-copy
+      "text-2xl sm:text-3xl lg:text-[2.2rem]", which left no step between
+      a section heading and a card heading on a phone. These are the steps.
+    */
+    --text-h2: clamp(1.75rem, 3vw, 2.2rem);
+    --text-h2--line-height: 1.15;
+    --text-h3: 1.375rem;
+    --text-h3--line-height: 1.3;
+    --text-body: 1rem;
+    --text-body--line-height: 1.65;
+
+    /* One tracking value for every uppercase micro-label */
+    --tracking-eyebrow: 0.16em;
+
+    /* Card surfaces: the site had five different radii for one idea */
+    --radius-card: 1rem;
+    --radius-panel: 1.5rem;
 }
 
 /*

@@ -45,7 +45,11 @@ export default function Reveal({ children, className = '', delay = 0 }: RevealPr
                     observer.unobserve(el);
                 }
             },
-            { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+            // Trigger as soon as any sliver is near the viewport. Threshold 0.12 on a
+            // 2,300px-tall wrapper meant a heading stayed invisible until 12% of the whole
+            // wrapper had scrolled in, so readers saw an empty band above the fold.
+            // The positive bottom margin pre-triggers slightly before the element arrives.
+            { threshold: 0.01, rootMargin: '0px 0px 12% 0px' },
         );
 
         observer.observe(el);
@@ -61,8 +65,8 @@ export default function Reveal({ children, className = '', delay = 0 }: RevealPr
             ref={ref}
             data-reveal
             style={reducedMotion ? undefined : { transitionDelay: `${delay}ms` }}
-            className={`${reducedMotion ? '' : 'transition-all duration-700 ease-out'} ${
-                hidden ? 'translate-y-6 opacity-0' : 'translate-y-0 opacity-100'
+            className={`${reducedMotion ? '' : 'transition-[opacity,transform] duration-500 ease-out'} ${
+                hidden ? 'translate-y-3 opacity-0' : 'translate-y-0 opacity-100'
             } ${className}`}
         >
             {children}

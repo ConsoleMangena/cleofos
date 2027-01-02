@@ -1,6 +1,7 @@
 import { usePage } from '@inertiajs/react';
 import { ArrowRight, Phone } from 'lucide-react';
 import { site } from '../../data/site';
+import { ctaClasses } from './cta';
 
 export function buildWhatsAppUrl(message?: string) {
     const text = encodeURIComponent(message ?? site.contact.whatsappMessage);
@@ -21,6 +22,7 @@ export default function WhatsAppButton() {
 
     return (
         <>
+            {/* Reserves the bar's height so the fixed bar never sits over the footer. */}
             <div aria-hidden="true" className="bg-ink-900 h-[calc(4rem+env(safe-area-inset-bottom))] md:hidden" />
             <nav
                 aria-label="Quick contact"
@@ -28,8 +30,8 @@ export default function WhatsAppButton() {
             >
                 <div className="mx-auto grid h-16 max-w-md grid-cols-[0.8fr_1fr_1.35fr] items-center gap-1 text-xs font-semibold">
                     <a
-                        href={`tel:${site.contact.phones[0].replace(/\s+/g, '')}`}
-                        className="hover:text-gold-400 flex h-12 flex-col items-center justify-center gap-1"
+                        href={`tel:${site.contact.tel[0]}`}
+                        className="hover:text-gold-400 active:text-gold-400 flex h-12 flex-col items-center justify-center gap-1 motion-safe:transition-transform motion-safe:active:scale-[.97]"
                     >
                         <Phone aria-hidden="true" className="size-5" /> Call
                     </a>
@@ -37,25 +39,31 @@ export default function WhatsAppButton() {
                         href={buildWhatsAppUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-gold-400 flex h-12 flex-col items-center justify-center gap-1"
+                        className="hover:text-gold-400 active:text-gold-400 flex h-12 flex-col items-center justify-center gap-1 motion-safe:transition-transform motion-safe:active:scale-[.97]"
                     >
-                        <WhatsAppIcon className="size-5 text-[#52df8c]" /> WhatsApp
+                        <WhatsAppIcon className="text-whatsapp size-5" /> WhatsApp
                     </a>
+                    {/* Same primary action as the hero pill, only squarer to fit the bar. */}
                     <a
                         href={quoteHref}
-                        className="bg-gold-400 text-ink-900 hover:bg-gold-500 flex min-h-11 items-center justify-center gap-1.5 rounded-lg font-bold sm:text-sm"
+                        className={ctaClasses('primary', 'sm', 'active:bg-gold-500 rounded-lg px-3 whitespace-nowrap motion-safe:active:scale-[.97]')}
                     >
-                        Request a quote <ArrowRight aria-hidden="true" className="size-4" />
+                        Request a quote <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
                     </a>
                 </div>
             </nav>
+            {/*
+                One green for one action, shared with the bar and footer.
+                The footer's bottom row reserves sm:pr-24 so this bubble never
+                covers the Back to top pill.
+            */}
             <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat with Cleofos on WhatsApp"
                 title="Chat on WhatsApp"
-                className="fixed right-6 bottom-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#0E7A6D] text-white shadow-lg ring-2 shadow-black/25 ring-white/80 hover:bg-[#096956] focus-visible:ring-4 focus-visible:ring-[#0E7A6D]/50 motion-safe:transition-transform motion-safe:hover:scale-105 md:inline-flex"
+                className="bg-whatsapp text-ink-900 hover:bg-whatsapp/90 focus-visible:ring-whatsapp/50 fixed right-6 bottom-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full shadow-lg ring-2 shadow-black/25 ring-white/80 focus-visible:ring-4 motion-safe:transition-transform motion-safe:hover:scale-105 md:inline-flex"
                 style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
             >
                 <span className="relative flex h-7 w-7 items-center justify-center">

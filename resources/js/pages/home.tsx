@@ -5,6 +5,7 @@ import Contact from '../components/site/contact';
 import Director from '../components/site/director';
 import Faq from '../components/site/faq';
 import Hero from '../components/site/hero';
+import Process from '../components/site/process';
 import Projects from '../components/site/projects';
 import Services from '../components/site/services';
 import SiteFooter from '../components/site/site-footer';
@@ -33,16 +34,16 @@ export default function Home() {
                 </a>
                 <SiteHeader />
                 <main id="main-content" tabIndex={-1} className="outline-none">
+                    {/* Section order alternates surface tone (dark / white / brand-50) all the
+                        way down, so no two adjacent sections share a background. The director
+                        follows the services because "who signs my declaration" is the question
+                        that decides the enquiry; the process sits just before FAQ + contact. */}
                     <Hero />
                     <Services onSelectService={(title) => setSelectedService({ title })} />
-                    <Projects />
-                    <About />
-                    <Technology />
-                    <WhyUs />
                     <Director />
                     {testimonials.length > 0 && (
                         <section className="mx-auto max-w-4xl px-6 py-14 text-center">
-                            <h2 className="font-display text-3xl font-bold">Client testimonials</h2>
+                            <h2 className="font-display text-h2 font-bold">Client testimonials</h2>
                             {testimonials.map(({ quote, attribution }) => (
                                 <figure className="mt-8" key={quote}>
                                     <blockquote className="font-display text-xl">“{quote}”</blockquote>
@@ -51,6 +52,11 @@ export default function Home() {
                             ))}
                         </section>
                     )}
+                    <Projects />
+                    <About />
+                    <Technology />
+                    <WhyUs />
+                    <Process />
                     <Faq />
                     <Contact selectedService={selectedService} />
                 </main>
